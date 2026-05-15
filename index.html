@@ -20,6 +20,8 @@
     --b-purple: #A78BFA;
     --p-green: #ECFDF5;
     --b-green: #34D399;
+    --b-yellow: #F59E0B;
+    --b-red: #EF4444;
 
     --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
     --font-mono: 'Space Mono', monospace;
@@ -35,7 +37,7 @@ body {
     color: var(--text-main);
     padding: 3rem 1rem;
     line-height: 1.5;
-    overflow-x: auto; 
+    overflow-x: hidden; 
 }
 
 .canvas {
@@ -44,7 +46,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding-bottom: 4rem;
+    padding-bottom: 8rem; /* Extended for toolbar */
+    max-width: 100%;
 }
 
 /* Identity Pills */
@@ -65,7 +68,8 @@ body {
 
 /* Hub Node */
 .hub-container {
-    width: 400px;
+    width: 100%;
+    max-width: 550px;
     background: var(--card-bg);
     border: 2px solid var(--text-main);
     border-radius: 24px;
@@ -79,6 +83,7 @@ body {
 /* Flowing SVG Branching Lines */
 .svg-branches {
     width: 100%;
+    max-width: 1000px;
     height: 80px;
     margin-top: -5px; 
     margin-bottom: -5px;
@@ -97,6 +102,10 @@ body {
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
     width: 100%;
+}
+@media (max-width: 900px) {
+    .lanes-wrapper { grid-template-columns: 1fr; }
+    .svg-branches { display: none; }
 }
 
 .lane {
@@ -122,14 +131,8 @@ body {
 }
 
 /* Interactive Elements & Animations */
-.offer-card {
-    cursor: pointer;
-    transition: all 0.2s ease;
-}
-.offer-card:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1);
-}
+.offer-card { cursor: pointer; transition: all 0.2s ease; }
+.offer-card:hover { transform: scale(1.05); box-shadow: 0 10px 20px -5px rgba(0,0,0,0.1); }
 
 .clickable-card { cursor: pointer; }
 .clickable-card:hover {
@@ -155,144 +158,64 @@ body {
 }
 
 /* Cascading Hidden Steps & Animations */
-.hidden-step {
-    display: none; 
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-}
-.hidden-step.active {
-    display: flex;
-}
+.hidden-step { display: none; flex-direction: column; align-items: center; width: 100%; }
+.hidden-step.active { display: flex; }
 
 /* Animated Connecting Lines */
 .vertical-bridge {
-    width: 100%;
-    height: 35px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 100%; height: 35px; position: relative;
+    display: flex; justify-content: center; align-items: center;
 }
 .vertical-bridge::before {
-    content: '';
-    position: absolute;
+    content: ''; position: absolute;
     top: 0; left: 50%; transform: translateX(-50%);
     width: 2px; height: 0; 
-    background: var(--line-color, var(--line));
-    z-index: 0;
+    background: var(--line-color, var(--line)); z-index: 0;
 }
-.hidden-step.active .vertical-bridge::before {
-    animation: drawLineAnim 0.3s ease forwards;
-}
+.hidden-step.active .vertical-bridge::before { animation: drawLineAnim 0.3s ease forwards; }
 @keyframes drawLineAnim { to { height: 100%; } }
 
 .bridge-text {
-    background: var(--bg);
-    font-size: 9px;
-    font-family: var(--font-mono);
-    padding: 2px 8px;
-    border: 1px solid;
-    border-radius: 99px;
-    white-space: nowrap;
-    position: relative;
-    z-index: 1;
-    opacity: 0;
-    transform: scale(0.8);
+    background: var(--bg); font-size: 9px; font-family: var(--font-mono);
+    padding: 2px 8px; border: 1px solid; border-radius: 99px; white-space: nowrap;
+    position: relative; z-index: 1; opacity: 0; transform: scale(0.8);
 }
 .hidden-step.active .bridge-text {
     animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 0.2s;
 }
 @keyframes popIn { to { opacity: 1; transform: scale(1); } }
 
-/* Cards sliding in */
-.anim-card {
-    opacity: 0;
-    transform: translateY(-15px);
-}
-.hidden-step.active .anim-card {
-    animation: fadeSlideUp 0.4s ease forwards 0.4s;
-}
+.anim-card { opacity: 0; transform: translateY(-15px); }
+.hidden-step.active .anim-card { animation: fadeSlideUp 0.4s ease forwards 0.4s; }
 @keyframes fadeSlideUp { to { opacity: 1; transform: translateY(0); } }
 
-/* Final Hub Merge SVG Animation */
 .final-svg { opacity: 0; transform: translateY(-10px); }
 .hidden-step.active .final-svg { animation: fadeSlideUp 0.5s ease forwards 0.2s; }
 .final-hub-box { opacity: 0; transform: translateY(-10px); }
 .hidden-step.active .final-hub-box { animation: fadeSlideUp 0.5s ease forwards 0.4s; }
 
-
 /* List Styling */
-.item-list {
-    list-style: none;
-    font-size: 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.item-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    line-height: 1.6;
-    letter-spacing: 0.5px;
-}
-.icon-x::before { content: '×'; color: #EF4444; font-weight: bold; font-size: 14px; }
+.item-list { list-style: none; font-size: 11px; display: flex; flex-direction: column; gap: 16px; }
+.item-list li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.6; letter-spacing: 0.5px; }
+.icon-x::before { content: '×'; color: var(--b-red); font-weight: bold; font-size: 14px; }
 .icon-check::before { content: '✓'; color: currentColor; font-weight: bold; font-size: 12px; }
 
 /* Two Offers Layout */
-.offers-row {
-    display: flex;
-    gap: 10px;
-    width: 100%;
-}
+.offers-row { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
 .offer-card {
-    flex: 1;
-    border: 2px solid;
-    border-radius: 12px;
-    padding: 15px 8px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex: 1; min-width: 140px; border: 2px solid; border-radius: 12px;
+    padding: 15px 8px; text-align: center; display: flex; flex-direction: column; justify-content: center;
 }
-.pkg-title {
-    font-size: 11px;
-    font-weight: 800;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-}
-.pkg-desc {
-    font-size: 9px;
-    color: var(--text-main);
-    line-height: 1.3;
-}
+.pkg-title { font-size: 11px; font-weight: 800; margin-bottom: 4px; text-transform: uppercase; }
+.pkg-desc { font-size: 9px; color: var(--text-main); line-height: 1.3; }
 
 /* Testimonial Card */
 .testimonial-card {
-    width: 100%;
-    background: var(--card-bg);
-    border: 2px dashed;
-    border-radius: 16px;
-    padding: 15px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+    width: 100%; background: var(--card-bg); border: 2px dashed;
+    border-radius: 16px; padding: 15px; text-align: center; display: flex; flex-direction: column; gap: 8px;
 }
-.test-quote {
-    font-style: italic;
-    font-size: 11px;
-    color: var(--text-main);
-    line-height: 1.4;
-}
-.test-author {
-    font-size: 9px;
-    font-weight: bold;
-    font-family: var(--font-mono);
-    text-transform: uppercase;
-}
-
+.test-quote { font-style: italic; font-size: 11px; color: var(--text-main); line-height: 1.4; }
+.test-author { font-size: 9px; font-weight: bold; font-family: var(--font-mono); text-transform: uppercase; }
 
 /* Modal Styles */
 .modal-overlay {
@@ -305,8 +228,7 @@ body {
 .modal-content {
     background: white; padding: 30px; border-radius: 24px; border: 2px solid;
     max-width: 400px; width: 90%; transform: translateY(20px); transition: transform 0.3s;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1); max-height: 90vh; overflow-y: auto;
 }
 .modal-overlay.active .modal-content { transform: translateY(0); }
 .close-btn { margin-top: 20px; width: 100%; padding: 12px; border-radius: 99px; border: none; font-weight: bold; cursor: pointer; color: white; transition: background 0.2s; }
@@ -314,6 +236,7 @@ body {
 /* Case Study Specific Modal Additions */
 .cs-modal-content { max-width: 650px; }
 .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+@media(max-width: 600px) { .cs-grid { grid-template-columns: 1fr; } }
 .cs-col { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 15px; display: flex; flex-direction: column; gap: 10px; }
 .cs-col h4 { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; margin-bottom: 5px; border-bottom: 1px dashed var(--line); padding-bottom: 5px; text-align: center; }
 .img-placeholder { background: rgba(0,0,0,0.03); border: 2px dashed #CBD5E1; border-radius: 8px; height: 90px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; color: var(--text-dim); font-weight: bold; text-align: center; padding: 5px; transition: transform 0.2s; cursor: crosshair; }
@@ -323,18 +246,261 @@ body {
 /* Lane Workflow Lists */
 .lane-workflow-steps { display: none; flex-direction: column; gap: 8px; margin-top: 15px; text-align: left; width: 100%; }
 .lane-workflow-steps.active { display: flex; }
-.lw-step { background: var(--bg); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 10px; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(10px); animation: fadeInStep 0.4s ease forwards; }
-.lw-step b { font-family: var(--font-mono); font-size: 9px; }
+.lw-step { background: var(--bg); padding: 12px; border-radius: 8px; border: 1px solid var(--line); font-size: 10px; display: flex; flex-direction: column; gap: 4px; opacity: 0; transform: translateY(10px); animation: fadeInStep 0.4s ease forwards; }
+.lw-step-header { display: flex; align-items: center; gap: 8px; font-weight: bold; color: var(--text-main); }
+.lw-step-header b { font-family: var(--font-mono); font-size: 10px; }
+.lw-step-desc { font-size: 9px; color: var(--text-dim); padding-left: 22px; line-height: 1.4; }
 @keyframes fadeInStep { to { opacity: 1; transform: translateY(0); } }
 
+
+/* ================= DRAWING TOOL CSS ================= */
+#drawCanvas, #activeCanvas {
+    position: absolute; 
+    top: 0; left: 0;
+    z-index: 50; 
+    pointer-events: none; 
+    touch-action: none;
+    mix-blend-mode: multiply; /* MAGIC HIGHLIGHTER FIX */
+}
+#activeCanvas {
+    z-index: 51;
+}
+#drawCanvas.draw-active, #activeCanvas.draw-active {
+    pointer-events: auto;
+    cursor: crosshair;
+}
+
+.drawing-toolbar {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+    z-index: 60;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    max-width: calc(100vw - 40px);
+}
+
+#toggleDrawBtn {
+    background: white;
+    color: var(--text-main);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 11px;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05), inset 0 0 0 1px rgba(0,0,0,0.1);
+    white-space: nowrap;
+}
+#toggleDrawBtn:active { transform: scale(0.95); }
+#toggleDrawBtn.active {
+    background: var(--text-main);
+    color: white;
+    box-shadow: 0 4px 15px rgba(30, 41, 59, 0.2);
+}
+#toggleDrawBtn.active::after {
+    content: '';
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: #10B981; /* Green active dot */
+    border-radius: 50%;
+    box-shadow: 0 0 6px #10B981;
+}
+
+.draw-tools-wrapper {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+}
+.draw-tools-wrapper.open {
+    max-width: 800px;
+    opacity: 1;
+}
+.draw-tools-inner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: max-content; /* Prevents squashing while opening */
+}
+
+.color-picker {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    padding: 0 4px;
+}
+.color-swatch {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid white;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.color-swatch:hover { transform: translateY(-2px) scale(1.1); }
+.color-swatch.active { 
+    transform: scale(1.2); 
+    box-shadow: 0 0 0 2px white, 0 0 0 4px var(--text-main); 
+}
+
+.tool-sep {
+    width: 1px;
+    height: 24px;
+    background: var(--line);
+    opacity: 0.6;
+}
+
+.tool-btn {
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-dim);
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+.tool-btn:hover { background: rgba(0,0,0,0.05); color: var(--text-main); }
+.tool-btn.active {
+    background: var(--text-main);
+    color: white;
+    box-shadow: 0 4px 10px rgba(30, 41, 59, 0.15);
+}
+.tool-btn-danger { color: var(--b-red); }
+.tool-btn-danger:hover { background: #FEE2E2; color: var(--b-red); }
+
+.brush-slider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    font-family: var(--font-mono);
+    color: var(--text-dim);
+    font-weight: bold;
+}
+.brush-slider input[type="range"] {
+    -webkit-appearance: none;
+    width: 70px;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    outline: none;
+}
+.brush-slider input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--text-main);
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+.brush-slider input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.size-picker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(0,0,0,0.03);
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+.size-btn {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: bold;
+    width: 22px; height: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--text-dim);
+    transition: all 0.2s;
+}
+.size-btn:hover { background: rgba(0,0,0,0.08); color: var(--text-main); }
+.size-btn.active { background: var(--text-main); color: white; }
+
+#eraserCursor {
+    position: fixed;
+    top: 0; left: 0;
+    border: 2px solid var(--text-main);
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 55;
+    display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+@media (max-width: 800px) {
+    .drawing-toolbar {
+        flex-direction: column;
+        width: calc(100vw - 32px);
+        bottom: 16px;
+        border-radius: 20px;
+        padding: 12px;
+    }
+    .draw-tools-wrapper {
+        max-width: 100%;
+        max-height: 0;
+        transition: max-height 0.4s ease, opacity 0.3s ease;
+    }
+    .draw-tools-wrapper.open {
+        max-height: 300px; /* Allow vertical expansion */
+        max-width: 100%;
+    }
+    .draw-tools-inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        padding-top: 12px;
+        padding-bottom: 4px;
+        gap: 8px;
+    }
+    .tool-sep { 
+        display: none; /* Hide separators on mobile for a cleaner grid */
+    }
+}
 </style>
 </head>
 <body>
 
+<!-- ERASER CURSOR -->
+<div id="eraserCursor"></div>
+
+<!-- DRAWING OVERLAY CANVAS -->
+<canvas id="drawCanvas"></canvas>
+<canvas id="activeCanvas"></canvas>
+
+<!-- MAIN CONTENT WRAPPER -->
 <div class="canvas">
 
     <!-- 1. STARTING HUB -->
-    <div class="hub-container" style="width: 550px;">
+    <div class="hub-container">
         <div class="identity-pill" style="border-color: var(--text-main); color: var(--text-main); margin-bottom: 15px;">
             START HERE
         </div>
@@ -362,7 +528,6 @@ body {
         
         <!-- ================= LANE 1: CREATORS (PINK) ================= -->
         <div class="lane">
-            <!-- Step 1: Problem -->
             <div class="lane-card clickable-card" style="border-color: var(--b-pink); padding: 24px; padding-top: 38px; margin-top: 15px;" onclick="revealNext(this, 'l1-step2')">
                 <div class="identity-pill" style="border-color: var(--b-pink); color: var(--b-pink); position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--card-bg);">Problems with YouTube Creator</div>
                 <ul class="item-list">
@@ -374,7 +539,6 @@ body {
                 <div class="click-hint" style="color: var(--b-pink); border-top-color: var(--p-pink);">Click to reveal CXL Framework ▼</div>
             </div>
 
-            <!-- Step 2: Solution -->
             <div id="l1-step2" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-pink);">
                     <span class="bridge-text" style="color: var(--b-pink); border-color: var(--b-pink);">CXL Framework</span>
@@ -389,7 +553,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 3: Testimonial -->
             <div id="l1-step3" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-pink);">
                     <span class="bridge-text" style="color: var(--b-pink); border-color: var(--b-pink);">Case Study</span>
@@ -401,7 +564,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 4: Plans -->
             <div id="l1-step4" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-pink);">
                     <span class="bridge-text" style="color: var(--b-pink); border-color: var(--b-pink);">Select Plan</span>
@@ -421,14 +583,11 @@ body {
                 <div class="anim-card" style="font-size: 8px; color: var(--b-pink); text-align: center; margin-top: 8px; font-weight: bold; line-height: 1.3;">
                     *BONUS: We will make a community for your projects<br>(From editing to uploading all our stuff, brand building — ONLY IF WANTED BY CLIENT)
                 </div>
-
-                <!-- Trigger to open Workflow -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-pink); border-top: none; width: 100%;" onclick="revealNext(this, 'l1-step5')">
                     See Workflow ▼
                 </div>
             </div>
 
-            <!-- Step 5: CXL Effect (YT) -->
             <div id="l1-step5" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-pink);">
                     <span class="bridge-text" style="color: var(--b-pink); border-color: var(--b-pink);">The CXL Effect</span>
@@ -438,28 +597,48 @@ body {
                         [+] YOU GIVE RAW CONTENT
                     </button>
                     <div class="lane-workflow-steps">
-                        <div class="lw-step" style="animation-delay: 0.1s"><b style="color: var(--b-pink)">01</b> Raw to Long-Format Editing</div>
-                        <div class="lw-step" style="animation-delay: 0.2s"><b style="color: var(--b-pink)">02</b> Retention & Visual Tweaks</div>
-                        <div class="lw-step" style="animation-delay: 0.3s"><b style="color: var(--b-pink)">03</b> Custom Thumbnail A/B Testing</div>
-                        <div class="lw-step" style="animation-delay: 0.4s"><b style="color: var(--b-pink)">04</b> Maintaining Series Themes</div>
-                        <div class="lw-step" style="animation-delay: 0.5s"><b style="color: var(--b-pink)">05</b> SEO & Description Ranking</div>
-                        <div class="lw-step" style="animation-delay: 0.6s"><b style="color: var(--b-pink)">06</b> Channel Uploading</div>
-                        <div class="lw-step" style="animation-delay: 0.7s"><b style="color: var(--b-pink)">07</b> Retention Graph Analytics</div>
-                        <div class="lw-step" style="animation-delay: 0.8s"><b style="color: var(--b-pink)">08</b> Reconstructing per new trends</div>
+                        <div class="lw-step" style="animation-delay: 0.1s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">01</b> Raw to Long-Format Editing</div>
+                            <div class="lw-step-desc">We cut the fluff, add pacing, and structure your raw A-roll into engaging core videos.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.2s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">02</b> Retention & Visual Tweaks</div>
+                            <div class="lw-step-desc">B-roll, dynamic zooms, SFX, and visual pattern interrupts every 8-12 seconds to boost watch time.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.3s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">03</b> Custom Thumbnail A/B Testing</div>
+                            <div class="lw-step-desc">We design 2-3 high-CTR variations per video and test them to maximize your click-through rate.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.4s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">04</b> Maintaining Series Themes</div>
+                            <div class="lw-step-desc">Creating a bingeable, recognizable visual identity across your channel so viewers instantly know it's you.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.5s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">05</b> SEO & Description Ranking</div>
+                            <div class="lw-step-desc">Keyword-optimized titles, tags, and descriptions to capture evergreen search traffic.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.6s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">06</b> Channel Uploading</div>
+                            <div class="lw-step-desc">Fully managed scheduling, end screens, info cards, and community tab posts.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.7s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">07</b> Retention Graph Analytics</div>
+                            <div class="lw-step-desc">We study your YouTube studio drop-offs and peaks to improve the next script.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.8s">
+                            <div class="lw-step-header"><b style="color: var(--b-pink)">08</b> Reconstructing per new trends</div>
+                            <div class="lw-step-desc">Adapting quickly to YouTube's algorithmic shifts and viewer behavior changes.</div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Final Trigger to Scale -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-pink); border-top: none; width: 100%; font-size: 11px; margin-top: 15px;" onclick="revealNext(this, 'final-section')">
                     Ready to Scale? ▼
                 </div>
             </div>
-
         </div>
 
         <!-- ================= LANE 2: CONTENT CREATORS (BLUE) ================= -->
         <div class="lane">
-            <!-- Step 1: Problem -->
             <div class="lane-card clickable-card" style="border-color: var(--b-blue); padding: 24px; padding-top: 38px; margin-top: 15px;" onclick="revealNext(this, 'l2-step2')">
                 <div class="identity-pill" style="border-color: var(--b-blue); color: var(--b-blue); position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--card-bg);">Problems with Content Creators</div>
                 <ul class="item-list">
@@ -470,7 +649,6 @@ body {
                 <div class="click-hint" style="color: var(--b-blue); border-top-color: var(--p-blue);">Click to reveal CXL Framework ▼</div>
             </div>
 
-            <!-- Step 2: Solution -->
             <div id="l2-step2" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-blue);">
                     <span class="bridge-text" style="color: var(--b-blue); border-color: var(--b-blue);">CXL Framework</span>
@@ -485,7 +663,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 3: Testimonial -->
             <div id="l2-step3" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-blue);">
                     <span class="bridge-text" style="color: var(--b-blue); border-color: var(--b-blue);">Case Study</span>
@@ -497,7 +674,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 4: Plans -->
             <div id="l2-step4" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-blue);">
                     <span class="bridge-text" style="color: var(--b-blue); border-color: var(--b-blue);">Select Plan</span>
@@ -514,14 +690,11 @@ body {
                         <div class="pkg-desc">Hooks, Scripting, Calendar <br>+ All $2500 features</div>
                     </div>
                 </div>
-
-                <!-- Trigger to open Workflow -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-blue); border-top: none; width: 100%;" onclick="revealNext(this, 'l2-step5')">
                     See Workflow ▼
                 </div>
             </div>
 
-            <!-- Step 5: CXL Effect (Content Creators) -->
             <div id="l2-step5" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-blue);">
                     <span class="bridge-text" style="color: var(--b-blue); border-color: var(--b-blue);">The CXL Effect</span>
@@ -531,18 +704,40 @@ body {
                         [+] YOU GIVE RAW CONTENT
                     </button>
                     <div class="lane-workflow-steps">
-                        <div class="lw-step" style="animation-delay: 0.1s"><b style="color: var(--b-blue)">01</b> Script & Hook Refining</div>
-                        <div class="lw-step" style="animation-delay: 0.2s"><b style="color: var(--b-blue)">02</b> Multi-Algorithm Video Editing</div>
-                        <div class="lw-step" style="animation-delay: 0.3s"><b style="color: var(--b-blue)">03</b> Eye-catching Visual Hooks</div>
-                        <div class="lw-step" style="animation-delay: 0.4s"><b style="color: var(--b-blue)">04</b> Cross-Platform Captions & SEO</div>
-                        <div class="lw-step" style="animation-delay: 0.5s"><b style="color: var(--b-blue)">05</b> Automated Post Scheduling</div>
-                        <div class="lw-step" style="animation-delay: 0.6s"><b style="color: var(--b-blue)">06</b> Lead Gen Tracking Analysis</div>
-                        <div class="lw-step" style="animation-delay: 0.7s"><b style="color: var(--b-blue)">07</b> Adapting to Audio/Visual Trends</div>
-                        <div class="lw-step" style="animation-delay: 0.8s"><b style="color: var(--b-blue)">08</b> Reconstructing based on Feedback</div>
+                        <div class="lw-step" style="animation-delay: 0.1s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">01</b> Script & Hook Refining</div>
+                            <div class="lw-step-desc">We rewrite your hooks to guarantee they grab attention in the crucial first 3 seconds.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.2s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">02</b> Multi-Algorithm Video Editing</div>
+                            <div class="lw-step-desc">Formatting specifically tailored for IG Reels, TikTok, and YT Shorts safe zones and pacing.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.3s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">03</b> Eye-catching Visual Hooks</div>
+                            <div class="lw-step-desc">Custom motion graphics, animated captions, and visual hooks designed to stop the scroll.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.4s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">04</b> Cross-Platform Captions & SEO</div>
+                            <div class="lw-step-desc">Platform-specific copy, hashtags, and SEO keywords for maximum organic reach.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.5s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">05</b> Automated Post Scheduling</div>
+                            <div class="lw-step-desc">We manage the posting calendar across all platforms at peak algorithmic times.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.6s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">06</b> Lead Gen Tracking Analysis</div>
+                            <div class="lw-step-desc">Tracking profile visits, link clicks, and DM conversion rates from specific viral videos.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.7s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">07</b> Adapting to Audio/Visual Trends</div>
+                            <div class="lw-step-desc">Integrating trending audios and visual formats before they become saturated.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.8s">
+                            <div class="lw-step-header"><b style="color: var(--b-blue)">08</b> Reconstructing based on Feedback</div>
+                            <div class="lw-step-desc">Iterative improvement based on comments, saves, and share metrics to build loyalty.</div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Final Trigger to Scale -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-blue); border-top: none; width: 100%; font-size: 11px; margin-top: 15px;" onclick="revealNext(this, 'final-section')">
                     Ready to Scale? ▼
                 </div>
@@ -551,7 +746,6 @@ body {
 
         <!-- ================= LANE 3: COACHES (PURPLE) ================= -->
         <div class="lane">
-            <!-- Step 1: Problem -->
             <div class="lane-card clickable-card" style="border-color: var(--b-purple); padding: 24px; padding-top: 38px; margin-top: 15px;" onclick="revealNext(this, 'l3-step2')">
                 <div class="identity-pill" style="border-color: var(--b-purple); color: var(--b-purple); position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--card-bg);">Problems with Business Coach</div>
                 <ul class="item-list">
@@ -562,7 +756,6 @@ body {
                 <div class="click-hint" style="color: var(--b-purple); border-top-color: var(--p-purple);">Click to reveal CXL Framework ▼</div>
             </div>
 
-            <!-- Step 2: Solution -->
             <div id="l3-step2" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-purple);">
                     <span class="bridge-text" style="color: var(--b-purple); border-color: var(--b-purple);">CXL Framework</span>
@@ -577,7 +770,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 3: Testimonial -->
             <div id="l3-step3" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-purple);">
                     <span class="bridge-text" style="color: var(--b-purple); border-color: var(--b-purple);">Case Study</span>
@@ -589,7 +781,6 @@ body {
                 </div>
             </div>
 
-            <!-- Step 4: Plans -->
             <div id="l3-step4" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-purple);">
                     <span class="bridge-text" style="color: var(--b-purple); border-color: var(--b-purple);">Select Plan</span>
@@ -604,14 +795,11 @@ body {
                         <div class="pkg-desc">Full Funnel <br>+ Ongoing Edu Content</div>
                     </div>
                 </div>
-
-                <!-- Trigger to open Workflow -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-purple); border-top: none; width: 100%;" onclick="revealNext(this, 'l3-step5')">
                     See Workflow ▼
                 </div>
             </div>
 
-            <!-- Step 5: CXL Effect (Coach) -->
             <div id="l3-step5" class="hidden-step">
                 <div class="vertical-bridge" style="--line-color: var(--b-purple);">
                     <span class="bridge-text" style="color: var(--b-purple); border-color: var(--b-purple);">The CXL Effect</span>
@@ -621,30 +809,50 @@ body {
                         [+] YOU GIVE RAW CONTENT
                     </button>
                     <div class="lane-workflow-steps">
-                        <div class="lw-step" style="animation-delay: 0.1s"><b style="color: var(--b-purple)">01</b> VSL & Webinar Core Editing</div>
-                        <div class="lw-step" style="animation-delay: 0.2s"><b style="color: var(--b-purple)">02</b> High-Authority B-Roll Visuals</div>
-                        <div class="lw-step" style="animation-delay: 0.3s"><b style="color: var(--b-purple)">03</b> Trust-Building Thumbnails</div>
-                        <div class="lw-step" style="animation-delay: 0.4s"><b style="color: var(--b-purple)">04</b> Funnel & Landing Page Sync</div>
-                        <div class="lw-step" style="animation-delay: 0.5s"><b style="color: var(--b-purple)">05</b> CTA & Offer Optimization</div>
-                        <div class="lw-step" style="animation-delay: 0.6s"><b style="color: var(--b-purple)">06</b> Lead Flow Analytics Tracking</div>
-                        <div class="lw-step" style="animation-delay: 0.7s"><b style="color: var(--b-purple)">07</b> A/B Testing Conversions</div>
-                        <div class="lw-step" style="animation-delay: 0.8s"><b style="color: var(--b-purple)">08</b> Scaling Evergreen Content Assets</div>
+                        <div class="lw-step" style="animation-delay: 0.1s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">01</b> VSL & Webinar Core Editing</div>
+                            <div class="lw-step-desc">Crafting high-converting, psychologically structured Video Sales Letters to drive action.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.2s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">02</b> High-Authority B-Roll Visuals</div>
+                            <div class="lw-step-desc">Premium, documentary-style edits that position you as the top expert in your niche.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.3s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">03</b> Trust-Building Thumbnails</div>
+                            <div class="lw-step-desc">Professional, high-status thumbnail designs that build immediate credibility and trust.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.4s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">04</b> Funnel & Landing Page Sync</div>
+                            <div class="lw-step-desc">Ensuring the video content perfectly matches the messaging of your opt-in pages.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.5s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">05</b> CTA & Offer Optimization</div>
+                            <div class="lw-step-desc">Strategically placed calls-to-action that drive qualified booked calls, not just views.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.6s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">06</b> Lead Flow Analytics Tracking</div>
+                            <div class="lw-step-desc">Measuring the exact video source of your qualified booked appointments and sales.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.7s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">07</b> A/B Testing Conversions</div>
+                            <div class="lw-step-desc">Testing different video hooks and CTAs against each other to lower Cost Per Lead.</div>
+                        </div>
+                        <div class="lw-step" style="animation-delay: 0.8s">
+                            <div class="lw-step-header"><b style="color: var(--b-purple)">08</b> Scaling Evergreen Content Assets</div>
+                            <div class="lw-step-desc">Building a library of assets that sell for you 24/7/365 without needing daily posting.</div>
+                        </div>
                     </div>
                 </div>
-
-                <!-- Final Trigger to Scale -->
                 <div class="click-hint clickable-card anim-card" style="color: var(--b-purple); border-top: none; width: 100%; font-size: 11px; margin-top: 15px;" onclick="revealNext(this, 'final-section')">
                     Ready to Scale? ▼
                 </div>
             </div>
         </div>
 
-    </div> <!-- End Lanes Wrapper -->
+    </div>
 
-    <!-- ================= FINAL SECTION (Terms & Conditions - Reveals after complete details) ================= -->
+    <!-- ================= FINAL SECTION ================= -->
     <div id="final-section" class="hidden-step" style="width: 100%; align-items: center; position: relative;">
-        
-        <!-- 4. MERGING BACK SVG -->
         <div style="position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 15px;">
             <svg class="svg-branches final-svg" viewBox="0 0 1000 80" preserveAspectRatio="none">
                 <path d="M 167 0 C 167 40, 500 40, 500 80" fill="none" stroke="var(--b-pink)" stroke-width="2" stroke-dasharray="4,4" />
@@ -656,68 +864,425 @@ body {
             </div>
         </div>
 
-        <!-- 5. FINAL CENTRALIZED HUB (Terms & CTA) -->
         <div class="hub-container final-hub-box" style="margin-top: 25px; border-color: var(--text-main); background: var(--text-main);">
-            
             <h2 style="font-size: 18px; font-weight: 800; color: white; margin-bottom: 10px;">Ready to Systemize?</h2>
-            
             <button style="margin-top: 10px; background: white; color: var(--text-main); border: none; padding: 16px 30px; border-radius: 99px; font-family: var(--font-mono); font-size: 12px; font-weight: bold; cursor: pointer; width: 100%; transition: transform 0.2s;" onmouseover="this.style.transform='scale(1.05)';" onmouseout="this.style.transform='scale(1)';">
                 CLAIM YOUR STRATEGY CALL ↗
             </button>
-
-            <!-- Disclaimer / Terms -->
             <div style="margin-top: 25px; text-align: center; font-family: var(--font-mono); font-size: 9px; color: var(--line); opacity: 0.8; letter-spacing: 0.5px;">
                 * TERMS & CONDITIONS: All results are built on consistency and data-driven experiments. We don't depend on luck.
             </div>
         </div>
-
     </div>
-
 </div>
 
-<!-- Plan Details Modal -->
+<!-- ================= DRAWING TOOLBAR ================= -->
+<div class="drawing-toolbar" id="toolbar">
+    <button id="toggleDrawBtn" onclick="toggleDrawMode()">
+        <span>✏️</span> Draw
+    </button>
+    
+    <div class="draw-tools-wrapper" id="drawToolsPanel">
+        <div class="draw-tools-inner">
+            <div class="tool-sep"></div>
+            
+            <!-- History -->
+            <button class="tool-btn" id="undoBtn" onclick="undo()" title="Undo" style="padding: 8px;">↩️</button>
+            <button class="tool-btn" id="redoBtn" onclick="redo()" title="Redo" style="padding: 8px;">↪️</button>
+            
+            <div class="tool-sep"></div>
+            
+            <!-- Tools -->
+            <button class="tool-btn active" id="penBtn" onclick="setTool('pen')">🖊️ Pen</button>
+            <button class="tool-btn" id="highlighterBtn" onclick="setTool('highlighter')">🖍️ Highlight</button>
+            <button class="tool-btn" id="eraserBtn" onclick="setTool('eraser')">🧼 Eraser</button>
+            
+            <div class="tool-sep"></div>
+
+            <div class="color-picker">
+                <!-- 7 Colors with data-color attributes for memory selection -->
+                <div class="color-swatch active" data-color="#1E293B" style="background: #1E293B;" onclick="setColor('#1E293B', this)"></div>
+                <div class="color-swatch" data-color="#EF4444" style="background: #EF4444;" onclick="setColor('#EF4444', this)"></div>
+                <div class="color-swatch" data-color="#3B82F6" style="background: #3B82F6;" onclick="setColor('#3B82F6', this)"></div>
+                <div class="color-swatch" data-color="#10B981" style="background: #10B981;" onclick="setColor('#10B981', this)"></div>
+                <div class="color-swatch" data-color="#F59E0B" style="background: #F59E0B;" onclick="setColor('#F59E0B', this)"></div>
+                <div class="color-swatch" data-color="#A78BFA" style="background: #A78BFA;" onclick="setColor('#A78BFA', this)"></div>
+                <div class="color-swatch" data-color="#F472B6" style="background: #F472B6;" onclick="setColor('#F472B6', this)"></div>
+            </div>
+            
+            <div class="tool-sep"></div>
+            
+            <div class="size-picker">
+                <div class="size-btn active" data-size="5" onclick="setBrushSize(5)">S</div>
+                <div class="size-btn" data-size="15" onclick="setBrushSize(15)">M</div>
+                <div class="size-btn" data-size="30" onclick="setBrushSize(30)">L</div>
+                <input type="range" id="brushSize" min="2" max="60" value="5" onchange="setBrushSize(this.value)" oninput="setBrushSize(this.value)" style="margin-left: 5px;">
+            </div>
+            
+            <div class="tool-sep"></div>
+            
+            <button class="tool-btn tool-btn-danger" onclick="clearCanvas()">🗑️ Clear</button>
+        </div>
+    </div>
+</div>
+
+<!-- Modals remain the same... -->
 <div id="planModal" class="modal-overlay" onclick="closePlan(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
         <div id="modalPill" class="identity-pill" style="margin-bottom: 15px;">PLAN DETAILS</div>
         <h2 id="modalTitle" style="font-size: 20px; font-weight: 800; margin-bottom: 10px;">Title</h2>
         <p id="modalDesc" style="font-size: 12px; color: var(--text-dim); margin-bottom: 20px;">Desc</p>
-        
-        <ul id="modalFeatures" class="item-list">
-            <!-- Features injected via JS -->
-        </ul>
-
+        <ul id="modalFeatures" class="item-list"></ul>
         <button id="modalCloseBtn" class="close-btn" onclick="closePlan()">CLOSE DETAILS</button>
     </div>
 </div>
 
-<!-- Case Study Image Modal -->
 <div id="caseStudyModal" class="modal-overlay" onclick="closeCaseStudy(event)">
     <div class="modal-content cs-modal-content" onclick="event.stopPropagation()">
         <div id="csModalPill" class="identity-pill" style="margin-bottom: 15px;">CASE STUDY DATA</div>
         <h2 id="csModalTitle" style="font-size: 20px; font-weight: 800; margin-bottom: 5px;">Title</h2>
         <p id="csModalDesc" style="font-size: 12px; color: var(--text-dim); margin-bottom: 10px; font-style: italic;">Desc</p>
-        
         <div class="cs-grid">
-            <!-- BEFORE COLUMN -->
             <div class="cs-col">
                 <h4 style="color: #EF4444; border-bottom-color: #EF4444;">Before CXL</h4>
                 <div id="csBeforeContainer"></div>
             </div>
-            
-            <!-- AFTER COLUMN -->
             <div class="cs-col">
                 <h4 style="color: var(--b-green); border-bottom-color: var(--b-green);">After CXL Integration</h4>
                 <div id="csAfterContainer"></div>
             </div>
         </div>
-
         <button id="csModalCloseBtn" class="close-btn" onclick="closeCaseStudy()">CLOSE REPORT</button>
     </div>
 </div>
 
 <script>
+    // ================= DRAWING TOOL LOGIC =================
+    const drawCanvas = document.getElementById('drawCanvas');
+    const drawCtx = drawCanvas.getContext('2d');
+    const activeCanvas = document.getElementById('activeCanvas');
+    const activeCtx = activeCanvas.getContext('2d');
+    const eraserCursor = document.getElementById('eraserCursor');
+    
+    let isDrawingMode = false;
+    let isDrawing = false;
+    let currentTool = 'pen'; // 'pen', 'highlighter', 'eraser'
+    
+    // Tool Memory Settings
+    const toolSettings = {
+        pen: { color: '#1E293B', size: 5 },
+        highlighter: { color: '#F59E0B', size: 24 }, // default thick yellow
+        eraser: { size: 30 } // default thick eraser
+    };
 
-    // Toggle Lane-Specific Workflow
+    let currentColor = toolSettings.pen.color;
+    let currentSize = toolSettings.pen.size;
+    let points = []; // Store points for stroke smoothing
+
+    // Undo/Redo System
+    let undoStack = [];
+    let redoStack = [];
+    const MAX_HISTORY = 15;
+
+    function saveState() {
+        if (drawCanvas.width === 0 || drawCanvas.height === 0) return;
+        try {
+            undoStack.push(drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height));
+            if (undoStack.length > MAX_HISTORY) undoStack.shift();
+            redoStack = []; 
+            updateUndoRedoUI();
+        } catch(e) {}
+    }
+
+    function undo() {
+        if (undoStack.length > 0) {
+            redoStack.push(drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height));
+            const state = undoStack.pop();
+            drawCtx.putImageData(state, 0, 0);
+            updateUndoRedoUI();
+        }
+    }
+
+    function redo() {
+        if (redoStack.length > 0) {
+            undoStack.push(drawCtx.getImageData(0, 0, drawCanvas.width, drawCanvas.height));
+            const state = redoStack.pop();
+            drawCtx.putImageData(state, 0, 0);
+            updateUndoRedoUI();
+        }
+    }
+
+    function updateUndoRedoUI() {
+        const uBtn = document.getElementById('undoBtn');
+        const rBtn = document.getElementById('redoBtn');
+        if (uBtn) {
+            uBtn.style.opacity = undoStack.length === 0 ? '0.4' : '1';
+            uBtn.style.cursor = undoStack.length === 0 ? 'not-allowed' : 'pointer';
+        }
+        if (rBtn) {
+            rBtn.style.opacity = redoStack.length === 0 ? '0.4' : '1';
+            rBtn.style.cursor = redoStack.length === 0 ? 'not-allowed' : 'pointer';
+        }
+    }
+
+    // Resize canvas to fill screen while keeping drawn content
+    function resizeCanvas() {
+        const newWidth = Math.max(document.documentElement.scrollWidth, window.innerWidth);
+        const newHeight = Math.max(document.documentElement.scrollHeight, window.innerHeight);
+
+        if (drawCanvas.width !== newWidth || drawCanvas.height !== newHeight) {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = drawCanvas.width;
+            tempCanvas.height = drawCanvas.height;
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            if (drawCanvas.width > 0 && drawCanvas.height > 0) {
+                tempCtx.drawImage(drawCanvas, 0, 0);
+            }
+
+            drawCanvas.width = newWidth;
+            drawCanvas.height = newHeight;
+            activeCanvas.width = newWidth;
+            activeCanvas.height = newHeight;
+            
+            if (tempCanvas.width > 0 && tempCanvas.height > 0) {
+                drawCtx.drawImage(tempCanvas, 0, 0);
+            }
+        }
+        drawCtx.lineCap = 'round'; drawCtx.lineJoin = 'round';
+        activeCtx.lineCap = 'round'; activeCtx.lineJoin = 'round';
+    }
+    
+    window.addEventListener('resize', resizeCanvas);
+    const resizeObserver = new ResizeObserver(() => resizeCanvas());
+    resizeObserver.observe(document.body);
+    resizeCanvas(); 
+    updateUndoRedoUI(); // Initialize button states
+
+    // Tools setup
+    function toggleDrawMode() {
+        isDrawingMode = !isDrawingMode;
+        const btn = document.getElementById('toggleDrawBtn');
+        const panel = document.getElementById('drawToolsPanel');
+        
+        if (isDrawingMode) {
+            drawCanvas.classList.add('draw-active');
+            activeCanvas.classList.add('draw-active');
+            btn.classList.add('active');
+            panel.classList.add('open');
+            btn.innerHTML = '<span>✍️</span> Drawing';
+        } else {
+            drawCanvas.classList.remove('draw-active');
+            activeCanvas.classList.remove('draw-active');
+            btn.classList.remove('active');
+            panel.classList.remove('open');
+            btn.innerHTML = '<span>✏️</span> Draw';
+            eraserCursor.style.display = 'none';
+        }
+    }
+
+    function setTool(tool) {
+        currentTool = tool;
+        document.getElementById('penBtn').classList.toggle('active', tool === 'pen');
+        document.getElementById('highlighterBtn').classList.toggle('active', tool === 'highlighter');
+        document.getElementById('eraserBtn').classList.toggle('active', tool === 'eraser');
+        
+        if (toolSettings[tool].color) {
+            currentColor = toolSettings[tool].color;
+            document.querySelectorAll('.color-swatch').forEach(sw => {
+                if (sw.getAttribute('data-color') === currentColor) {
+                    sw.classList.add('active');
+                } else {
+                    sw.classList.remove('active');
+                }
+            });
+        }
+        
+        setBrushSize(toolSettings[tool].size); // Updates size, slider, and buttons
+
+        if (tool === 'eraser') {
+            activeCanvas.style.cursor = 'none';
+        } else {
+            activeCanvas.style.cursor = 'crosshair';
+            eraserCursor.style.display = 'none';
+        }
+    }
+
+    function setColor(hex, el) {
+        if (currentTool === 'eraser') { setTool('pen'); }
+        currentColor = hex;
+        toolSettings[currentTool].color = hex; 
+        
+        document.querySelectorAll('.color-swatch').forEach(sw => sw.classList.remove('active'));
+        el.classList.add('active');
+    }
+
+    function setBrushSize(size) {
+        currentSize = parseInt(size);
+        toolSettings[currentTool].size = currentSize; 
+        document.getElementById('brushSize').value = currentSize;
+        
+        document.querySelectorAll('.size-btn').forEach(btn => {
+            if (parseInt(btn.getAttribute('data-size')) === currentSize) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+
+        if (currentTool === 'eraser' && isDrawingMode) {
+            eraserCursor.style.width = currentSize + 'px';
+            eraserCursor.style.height = currentSize + 'px';
+        }
+    }
+
+    function clearCanvas() {
+        saveState();
+        drawCtx.clearRect(0, 0, drawCanvas.width, drawCanvas.height);
+        activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+    }
+
+    // Drawing Events
+    function getEventPos(e) {
+        let pageX = e.pageX; let pageY = e.pageY;
+        let clientX = e.clientX; let clientY = e.clientY;
+        
+        if (e.touches && e.touches.length > 0) {
+            pageX = e.touches[0].pageX; pageY = e.touches[0].pageY;
+            clientX = e.touches[0].clientX; clientY = e.touches[0].clientY;
+        }
+        return { x: pageX, y: pageY, clientX: clientX, clientY: clientY };
+    }
+
+    function startPosition(e) {
+        if (!isDrawingMode) return;
+        isDrawing = true;
+        points = [getEventPos(e)];
+        
+        if (currentTool === 'eraser') {
+            saveState();
+            drawCtx.lineWidth = currentSize;
+            drawCtx.lineCap = 'round';
+            drawCtx.lineJoin = 'round';
+            drawCtx.globalCompositeOperation = 'destination-out';
+            drawCtx.beginPath();
+            drawCtx.arc(points[0].x, points[0].y, currentSize / 2, 0, Math.PI * 2);
+            drawCtx.fill();
+            drawCtx.beginPath();
+        } else {
+            // Setup active canvas for pen/highlighter
+            activeCtx.lineWidth = currentSize;
+            activeCtx.lineCap = 'round';
+            activeCtx.lineJoin = 'round';
+            activeCtx.globalAlpha = currentTool === 'highlighter' ? 0.5 : 1.0;
+            activeCtx.strokeStyle = currentColor;
+            activeCtx.fillStyle = currentColor;
+            
+            activeCtx.beginPath();
+            activeCtx.arc(points[0].x, points[0].y, currentSize / 2, 0, Math.PI * 2);
+            activeCtx.fill();
+        }
+    }
+
+    function endPosition() {
+        if (!isDrawingMode || !isDrawing) return;
+        
+        if (currentTool !== 'eraser') {
+            saveState();
+            // Stamp active drawing to main canvas
+            drawCtx.globalCompositeOperation = 'source-over';
+            drawCtx.globalAlpha = 1.0; 
+            drawCtx.drawImage(activeCanvas, 0, 0);
+            activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+        }
+        
+        isDrawing = false;
+        points = [];
+        drawCtx.beginPath();
+    }
+
+    function draw(e) {
+        if (!isDrawingMode) return;
+        
+        if (currentTool === 'eraser' && e.type.includes('mouse')) {
+            const pos = getEventPos(e);
+            eraserCursor.style.width = currentSize + 'px';
+            eraserCursor.style.height = currentSize + 'px';
+            eraserCursor.style.left = pos.clientX + 'px';
+            eraserCursor.style.top = pos.clientY + 'px';
+            eraserCursor.style.display = 'block';
+        }
+
+        if (!isDrawing) return;
+        e.preventDefault(); 
+
+        const currentPos = getEventPos(e);
+        points.push(currentPos);
+
+        if (currentTool === 'eraser') {
+            // Erase directly on main canvas
+            drawCtx.lineWidth = currentSize;
+            drawCtx.lineCap = 'round'; drawCtx.lineJoin = 'round';
+            drawCtx.globalCompositeOperation = 'destination-out';
+            
+            drawCtx.beginPath();
+            if (points.length < 3) {
+                drawCtx.moveTo(points[0].x, points[0].y);
+                drawCtx.lineTo(currentPos.x, currentPos.y);
+                drawCtx.stroke();
+            } else {
+                let p0 = points[points.length - 3];
+                let p1 = points[points.length - 2];
+                let p2 = points[points.length - 1];
+                let mid1 = { x: (p0.x + p1.x) / 2, y: (p0.y + p1.y) / 2 };
+                let mid2 = { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+                drawCtx.moveTo(mid1.x, mid1.y);
+                drawCtx.quadraticCurveTo(p1.x, p1.y, mid2.x, mid2.y);
+                drawCtx.stroke();
+            }
+        } else {
+            // Draw smooth path on active canvas
+            activeCtx.clearRect(0, 0, activeCanvas.width, activeCanvas.height);
+            activeCtx.beginPath();
+            activeCtx.moveTo(points[0].x, points[0].y);
+            
+            if (points.length < 3) {
+                activeCtx.lineTo(currentPos.x, currentPos.y);
+            } else {
+                for (let i = 1; i < points.length - 2; i++) {
+                    let xc = (points[i].x + points[i + 1].x) / 2;
+                    let yc = (points[i].y + points[i + 1].y) / 2;
+                    activeCtx.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
+                }
+                activeCtx.quadraticCurveTo(
+                    points[points.length - 2].x, points[points.length - 2].y,
+                    points[points.length - 1].x, points[points.length - 1].y
+                );
+            }
+            activeCtx.stroke();
+        }
+    }
+
+    // Mouse Events on activeCanvas (the top layer)
+    activeCanvas.addEventListener('mousedown', startPosition);
+    activeCanvas.addEventListener('mouseup', endPosition);
+    activeCanvas.addEventListener('mousemove', draw);
+    activeCanvas.addEventListener('mouseout', (e) => {
+        endPosition();
+        eraserCursor.style.display = 'none';
+    });
+    activeCanvas.addEventListener('mouseenter', (e) => {
+        if (currentTool === 'eraser' && isDrawingMode) {
+            eraserCursor.style.display = 'block';
+        }
+    });
+
+    // Touch Events
+    activeCanvas.addEventListener('touchstart', startPosition, {passive: false});
+    activeCanvas.addEventListener('touchend', endPosition);
+    activeCanvas.addEventListener('touchmove', draw, {passive: false});
+
+    // ================= ORIGINAL LOGIC =================
     function toggleLaneWorkflow(btn, color) {
         const container = btn.nextElementSibling;
         if (container.classList.contains('active')) {
@@ -735,17 +1300,12 @@ body {
         }
     }
 
-    // Reveal Next Logic & Animated Lines
     function revealNext(cardElement, nextId) {
         const nextEl = document.getElementById(nextId);
         if (nextEl && !nextEl.classList.contains('active')) {
-            
-            // Manage hints and clickability
             if (cardElement.classList.contains('click-hint')) {
-                // If the element clicked IS the hint (e.g. "Ready to Scale?"), just hide it
                 cardElement.style.display = 'none';
             } else {
-                // Otherwise, look for the hint inside the card
                 const isCaseStudy = cardElement.hasAttribute('ondblclick');
                 const hint = cardElement.querySelector('.click-hint');
                 
@@ -763,9 +1323,8 @@ body {
                 }
             }
 
-            // Reveal the next hidden element (triggering CSS animations)
             nextEl.style.display = 'flex';
-            void nextEl.offsetWidth; // Force Reflow
+            void nextEl.offsetWidth; 
             nextEl.classList.add('active');
 
             setTimeout(() => {
@@ -774,7 +1333,7 @@ body {
         }
     }
 
-    // Modal logic for Plans
+    // Modal data
     const planData = {
         'starter': { title: 'YouTube Automation ($2000)', desc: 'Perfect for consistent, high-quality channel growth without the burnout.', features: ['Raw video to Long-form format', 'YouTube Shorts extraction', 'Custom Thumbnail design', 'SEO, Descriptions & Uploading', 'Bonus: Community & Brand building (Optional)'] },
         'viral': { title: 'YouTube Strategy Plus ($2500)', desc: 'Aggressive scaling package with full scripting and strategy.', features: ['YouTube Scripts & Strategies', 'Custom Content Calendar', 'All services in the $2000 Automation plan', 'Bonus: Community & Brand building (Optional)'] },
@@ -817,32 +1376,18 @@ body {
         document.getElementById('planModal').classList.remove('active');
     }
 
-    // Modal Logic for Case Studies (Double Click)
     const csData = {
         'yt': {
             title: 'Case Study: YouTube Theme Channel',
             desc: '"Made his first 100k touch within the 1st month with the basic plan." View the detailed visual breakdown below.',
-            before: [
-                { icon: '📉', text: 'Screenshot: YT Channel Before (Stagnant Views)' },
-                { icon: '🎬', text: 'Screenshot: Old YouTube Videos (Low CTR & Retention)' }
-            ],
-            after: [
-                { icon: '📈', text: 'Screenshot: YT Channel After CXL Integration' },
-                { icon: '🔥', text: 'Screenshot: New YouTube Videos (High CTR)' },
-                { icon: '🚀', text: 'Screenshot: The 1st 100k View Video Dashboard' }
-            ]
+            before: [{ icon: '📉', text: 'Screenshot: YT Channel Before' }, { icon: '🎬', text: 'Screenshot: Old YouTube Videos' }],
+            after: [{ icon: '📈', text: 'Screenshot: YT Channel After' }, { icon: '🔥', text: 'Screenshot: New YouTube Videos' }, { icon: '🚀', text: 'Screenshot: 100k View Dashboard' }]
         },
         'cc': {
             title: 'Case Study: Real Estate Content Creator',
             desc: '"Went from 2k to 8k followers in 2 months with elite clients. Gained 1.4k followers from one single reel!"',
-            before: [
-                { icon: '📱', text: 'Screenshot: Instagram Followers (Stuck at 2k)' },
-                { icon: '💤', text: 'Screenshot: Old Reels (Low Engagement & Reach)' }
-            ],
-            after: [
-                { icon: '👑', text: 'Screenshot: Instagram Followers (8k Elite Leads)' },
-                { icon: '💥', text: 'Screenshot: The Viral 1.4k Follower Reel Analytics' }
-            ]
+            before: [{ icon: '📱', text: 'Screenshot: Instagram (Stuck at 2k)' }, { icon: '💤', text: 'Screenshot: Old Reels' }],
+            after: [{ icon: '👑', text: 'Screenshot: Instagram (8k Elite Leads)' }, { icon: '💥', text: 'Screenshot: Viral Analytics' }]
         }
     };
 
@@ -889,7 +1434,6 @@ body {
         if (e && e.target.id !== 'caseStudyModal') return;
         document.getElementById('caseStudyModal').classList.remove('active');
     }
-
 </script>
 
 </body>
